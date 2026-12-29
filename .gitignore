@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
+*.log
+*.webm
+*.mp4
+coverage/
+*.tsbuildinfo
+.DS_Store

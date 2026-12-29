@@ -1,0 +1,21 @@
+{
+  "name":"rally-courts","version":"1.0.0","private":true,"type":"module",
+  "engines":{"node":">=22.12.0"},
+  "scripts":{
+    "build":"tsc --noEmit && vite build",
+    "start":"tsx --env-file-if-exists=.env scripts/local.ts",
+    "migrate":"tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "seed":"npm run migrate -- seed",
+    "schedule":"npm run migrate -- cron",
+    "test":"tsx --env-file-if-exists=.env tests/race.ts"
+  },
+  "dependencies":{
+    "react":"^19.2.0","react-dom":"^19.2.0","lucide-react":"^0.562.0",
+    "pg":"^8.16.3","zod":"^4.1.0","iron-session":"^8.0.4",
+    "@supabase/supabase-js":"^2.89.0"
+  },
+  "devDependencies":{
+    "@types/node":"^24.0.0","@types/pg":"^8.15.0","@types/react":"^19.2.0","@types/react-dom":"^19.2.0",
+    "typescript":"~5.9.3","tsx":"^4.21.0","vite":"^7.3.0","sirv":"^3.0.2"
+  }
+}
