@@ -1,0 +1,15 @@
+{
+  "name":"Rally Campus Badminton",
+  "short_name":"Rally",
+  "description":"Book badminton courts and take released slots.",
+  "id":"/",
+  "start_url":"/",
+  "scope":"/",
+  "display":"standalone",
+  "background_color":"#f5f6fa",
+  "theme_color":"#2c45c5",
+  "icons":[
+    {"src":"/icon-192.png", "type":"image/png", "sizes":"192x192"},
+    {"src":"/icon-512.png", "type":"image/png", "sizes":"512x512"}
+  ]
+}

@@ -1,0 +1,288 @@
+/* One bold court banner, quiet controls and a single row rhythm. */
+:root {
+  font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: #161f40;
+  background: #f5f6fa;
+  --blue: #2c45c5;
+  --muted: #576180;
+  --border: #e0e4ed;
+  --soft: #eff2ff;
+  --lime: #e8ff71;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {box-sizing:border-box}
+body, p, h1, h2, ol, fieldset {margin:0}
+body:has(dialog[open]) {overflow:hidden}
+svg {flex-shrink:0}
+button, input, textarea {font:inherit;color:inherit}
+button, a {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button, .choices a, .login {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-size:.925rem;
+  font-weight:600;
+  min-height:44px;
+  padding:8px 15px;
+  border-radius:10px;
+  border:1px solid transparent;
+  cursor:pointer;
+  background:none;
+  white-space:nowrap;
+}
+a {text-decoration:none; color:var(--blue);font-weight:600}
+button:disabled {opacity:.55;cursor:default}
+button:not(:disabled):hover {background:var(--soft);color:#152eb3}
+button:not(:disabled):active {transform:translateY(1px)}
+:focus-visible {outline:3px solid #d17118;outline-offset:2px}
+button.primary, .choices a.primary {
+  background:var(--blue);
+  color:white;
+  font-weight:650;
+}
+button.primary:not(:disabled):hover, .choices a.primary:hover {background:#2036af;color:white}
+button.outline {border-color:#bcc7ef;color:var(--blue)}
+button.danger {color:#ad2749}
+button.danger:not(:disabled):hover {background:#feeef1}
+button.icon {min-width:44px;padding:0;color:var(--muted)}
+.icon svg {width:19px;height:19px}
+.icon.unread {position:relative}
+.icon.unread::after {content:"";position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:2px solid white}
+button.text, button.login {color:var(--blue);padding-inline:9px}
+.line, .identity, .brand, .hero div, .accounts button, .warning, .person, .choices {display:flex;align-items:center;gap:10px}
+.line, .person {justify-content:space-between}
+.wrap {width:min(1120px, calc(100% - 80px));margin-inline:auto}
+header {background:white;border-bottom:1px solid var(--border)}
+header .wrap {height:74px}
+.brand {
+  font:italic 900 2rem/1 "Arial Black", Arial, sans-serif;
+  letter-spacing:-.06em;
+  color:var(--blue);
+  gap:8px;
+}
+.identity {gap:4px}
+.login {background:var(--soft)}
+.avatar {
+  width:31px;height:31px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:#dce2ff;
+  color:#23378d;
+  font-weight:700;
+  flex-shrink:0;
+}
+.avatar1 {background:#d5f4e3;color:#05654b}
+.avatar2 {background:#ffe5ce;color:#924e28}
+.avatar3 {background:#f4deff;color:#783691}
+.hero {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-height:208px;
+  margin:28px auto;
+  padding:28px 5%;
+  overflow:hidden;
+  border-radius:24px;
+  background:var(--blue) url(/court.svg) no-repeat right center / auto 106%;
+  color:white;
+}
+.hero h1 {
+  font:750 clamp(3rem,5.8vw,4.8rem)/1 Bahnschrift, "Segoe UI", sans-serif;
+  letter-spacing:-.045em;
+}
+.hero div {font-size:1.1rem;font-weight:500;margin-top:13px;gap:6px}
+.hero svg {color:var(--lime)}
+.layout {display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;align-items:start;padding-bottom:5rem}
+.schedule, .panel {
+  min-width:0;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+.schedule {padding-top:19px}
+.schedule>.line, .dates {padding-inline:26px}
+h2 {display:flex;align-items:center;gap:8px;font-size:1.36rem;letter-spacing:-.035em;line-height:1.3}
+h2 svg {color:var(--blue);width:21px}
+.dates {
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding-block:14px;
+  scrollbar-width:thin;
+  border-bottom:1px solid var(--border);
+}
+.dates button {border:1px solid var(--border);color:var(--muted);min-width:90px;border-radius:24px}
+.dates [aria-pressed=true], .dates [aria-pressed=true]:not(:disabled):hover {background:#1a2443;color:white;border-color:#1a2443}
+.caption {
+  background:#fafbfe;
+  color:var(--muted);
+  font-size:.84rem;
+  font-weight:500;
+}
+.caption .text {font-size:.84rem;min-height:44px}
+fieldset {padding:0;min-width:0;border:none}
+.slot {
+  display:grid;
+  grid-template-columns:minmax(130px, .97fr) minmax(106px, .8fr) minmax(0,1.45fr);
+  align-items:center;
+  gap:10px;
+  padding:17px 16px 17px 26px;
+  border-top:1px solid var(--border);
+  scroll-margin-top:20px;
+}
+.slot.mine {background:#f4f7ff;box-shadow:inset 4px 0 var(--blue)}
+.slot.shared {outline:2px dashed var(--blue);outline-offset:-3px}
+.slotTime, .state {display:flex;align-items:flex-start;flex-direction:column;gap:3px}
+.slotTime strong {font-size:1.19rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.25}
+small,.slotTime small {
+  display:block;
+  font-size:.84rem;
+  line-height:1.45;
+  color:var(--muted);
+  font-weight:450;
+}
+.state small {display:flex;gap:5px;align-items:center;margin-inline-start:3px}
+.badge {
+  display:inline-flex;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:20px;
+  color:#545d78;
+  background:#eef0f5;
+  font-size:.83rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+.badge.free {background:#def7ec;color:#086443}
+.badge.free::before {content:"";width:7px;height:7px;border-radius:100%;background:#099864;margin-right:7px}
+.badge.yours {background:#dee5ff;color:#203693}
+.badge.held {background:#fff1cc;color:#875100}
+.controls, .deskActions {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px}
+.controls .primary {min-width:105px}
+.controls .danger {padding-inline:8px}
+.deskActions {display:contents}
+.deskActions span {font-size:.87rem;font-weight:600}
+.deskActions button {padding-inline:8px;border:1px solid var(--border)}
+.hint {grid-column:1/-1;color:#2c419f;font-size:.91rem;font-weight:550}
+.empty, .dateLabel {display:block;padding:16px 26px;color:var(--muted)}
+aside {display:grid;gap:18px;min-width:0}
+.panel {padding:22px}
+.panel h2 {font-size:1.16rem}
+.panel>button {margin-top:14px}
+.panel p, dialog p {color:var(--muted);margin-top:9px;font-size:.93rem;line-height:1.5}
+.panel small {margin-top:5px}
+.guide {background:#e9edff;border-color:transparent}
+.guide p {color:#384873}
+.accounts {display:grid;gap:8px;margin-top:18px}
+.accounts button {
+  justify-content:flex-start;text-align:left;
+  width:100%;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  font-size:.94rem;
+}
+.accounts small {font-size:.81rem;margin-top:0}
+.person {padding-block:10px}
+.person:last-child {padding-bottom:0}
+.person b {font-size:.9rem}
+.person button {padding:6px}
+.verified {display:inline-flex;align-items:center;gap:4px;color:#126345;margin-left:9px}
+.feed {list-style:none;padding:0;max-height:460px;overflow-y:auto;margin-top:12px}
+.feed li {font-size:.9rem;overflow-wrap:anywhere;display:grid;gap:4px;padding-block:10px}
+.feed li+li {border-top:1px solid var(--border)}
+.feed small {margin:0;font-size:.8rem}
+.offer, .warning {background:#ffefde;padding:12px 16px;margin-bottom:14px;border-radius:12px;color:#8b391c}
+.warning {flex-wrap:wrap}
+.warning.error {position:sticky;top:8px;z-index:2;box-shadow:0 5px 14px #1b2b5710}
+.warning .icon {margin-left:auto}
+.offer {background:var(--lime);width:100%;color:#1b2d57;white-space:normal}
+.toast:not(:empty) {
+  position:fixed;bottom:26px;left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+  padding:14px 20px;
+  background:#18264c;color:white;
+  font-size:.96rem;
+  box-shadow:0 8px 36px #14214626;
+  border-radius:14px;
+  max-width:calc(100% - 26px);
+  width:max-content;
+}
+dialog {padding:22px;border:0;border-radius:20px;width:min(420px,calc(100% - 28px));color:inherit}
+dialog::backdrop {background:#0e153971}
+dialog>button {margin-top:12px}
+label {display:block;margin:16px auto 10px;font-size:.9rem;font-weight:600}
+textarea, input {display:block;padding:10px;margin-top:5px;width:100%;border-radius:8px;border:1px solid #a2afcb;font-size:1rem;font-weight:400}
+textarea {min-height:88px}
+.choices {margin-top:18px;justify-content:space-between}
+@media (max-width:1080px) {
+  .wrap {width:calc(100% - 42px)}
+  .layout {grid-template-columns:minmax(0,1fr) 265px;gap:18px}
+  .slot {padding:15px;grid-template-columns:130px 110px minmax(0,1fr);gap:6px}
+  .controls .primary {min-width:86px}
+  .panel {padding:18px}
+  .schedule>.line, .dates {padding-inline:16px}
+  .hero {min-height:178px}
+}
+@media (max-width:870px) {
+  .layout {display:block}
+  header {position:sticky;top:0;z-index:3}
+  .warning.error {top:78px}
+  #history {scroll-margin-top:84px}
+  aside {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+  .hero {background-size:auto 96%;min-height:150px}
+  .slot {grid-template-columns:.9fr .8fr 1.55fr}
+}
+@media (max-width:650px) {
+  .wrap {width:calc(100% - 28px)}
+  header .wrap {height:62px}
+  .warning.error {top:68px}
+  .brand {font-size:1.62rem;gap:6px}
+  .brand img {width:30px;height:30px}
+  .hero {
+    margin:14px auto;
+    padding:18px;
+    border-radius:17px;
+    min-height:clamp(96px,24vw,140px);
+    background-size:auto 104%;
+    background-position:right center;
+  }
+  .hero h1 {font-size:clamp(1.83rem,8vw,2.9rem)}
+  .hero div {font-size:clamp(.76rem,3.2vw,.96rem);gap:3px;margin-top:7px}
+  .hero svg {width:15px}
+  .layout {padding-bottom:90px}
+  aside {grid-template-columns:1fr}
+  .schedule {border-radius:16px;padding-top:12px}
+  .schedule>.line, .dates {padding-inline:13px}
+  .schedule h2 {font-size:1.13rem}
+  .schedule a,.schedule .text {font-size:.84rem;padding-inline:4px}
+  .dates {padding-block:10px;gap:6px}
+  .dates button {min-width:74px;padding-inline:13px;font-size:.875rem}
+  .caption, .caption .text {font-size:.8rem}
+  .slot {padding:13px;gap:7px;grid-template-columns:1fr auto}
+  .slotTime strong {font-size:1.14rem}
+  .state {align-items:flex-end}
+  .state small {font-size:.79rem}
+  .controls {grid-column:1/-1;justify-content:flex-start}
+  .controls .primary, .controls .outline {flex:1}
+  .controls .icon:last-child {margin-left:auto}
+  .controls button {font-size:.89rem;padding-inline:10px}
+  .hint {font-size:.87rem}
+  .dateLabel {padding:9px 13px}
+  .toast:not(:empty) {bottom:calc(14px + env(safe-area-inset-bottom))}
+  dialog {padding:16px}
+}
+@media (max-width:370px) {
+  .schedule>.line, .dates {padding-inline:9px}
+  .schedule h2 {font-size:1rem}
+  .controls button {padding-inline:6px}
+  .hero {min-height:90px;padding:11px;background-position:117% center}
+}
+@media (prefers-reduced-motion:reduce) {
+  button:not(:disabled):active {transform:none}
+}
