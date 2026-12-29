@@ -5,7 +5,7 @@ One captain books the court. If the captain disappears, the first eligible playe
 | Judge access | Status |
 |---|---|
 | Live app | [https://rally-campus.vercel.app](https://rally-campus.vercel.app) |
-| Walkthrough | **Pending hosted video URL** · 3 min 30 s captioned local demonstration |
+| Walkthrough | [Watch the 2:18 walkthrough on YouTube](https://www.youtube.com/watch?v=mMRWvsXALjI) · narrated demo with live concurrency race & automatic handoff |
 | Project documentation | [The workflow, why it fails and how Rally works](docs/workflow.md) |
 | Sample login | Tap **Demo login**, then choose a sample identity. No password or personal data required. |
 | Team | Atharva Kanojia · Jaydeep Uday Gunji · Tutika Sandeep |
