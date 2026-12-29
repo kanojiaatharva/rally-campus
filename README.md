@@ -8,6 +8,7 @@ One captain books the court. If the captain disappears, the first eligible playe
 | Walkthrough | **Pending hosted video URL** · 3 min 30 s captioned local demonstration |
 | Project documentation | [The workflow, why it fails and how Rally works](docs/workflow.md) |
 | Sample login | Tap **Demo login**, then choose a sample identity. No password or personal data required. |
+| Team | Atharva Kanojia · Jaydeep Uday Gunji · Tutika Sandeep |
 
 ## Try the handoff
 
@@ -133,10 +134,16 @@ This is a scoped competition implementation. Public demo accounts share authorit
 
 A desk must honour the roster. No one can guarantee an absent group will be replaced. A 45-second window suits a live demonstration and nearby standby players. An unattended phone can miss the offer. Automatic outbound email and Web Push delivery are absent. Calendar exports do not resynchronise on cancellation. The schedule is capped at 120 rows, desk profiles at 100 and recent events at 40. A campus rollout needs pagination, better congestion controls, a retention policy and per-desk onboarding. Three-second signed-in polling and shared IP limits trade simplicity for scale.
 
+## Team
+
+- **Atharva Kanojia**
+- **Jaydeep Uday Gunji**
+- **Tutika Sandeep**
+
 ## Credits
 
-Original application and court graphics. No imported app template. The implementation uses [React and React DOM](https://react.dev/), [Vite](https://vite.dev/), [TypeScript](https://www.typescriptlang.org/), [Node.js](https://nodejs.org/), [Lucide](https://lucide.dev/), [node-postgres](https://node-postgres.com/), [Zod](https://zod.dev/), [iron-session](https://github.com/vvo/iron-session), [Supabase JS](https://github.com/supabase/supabase-js), [PostgreSQL](https://www.postgresql.org/) with btree_gist, [pg_cron](https://github.com/citusdata/pg_cron), [tsx](https://tsx.is/), [sirv](https://github.com/lukeed/sirv) and [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped). The lockfile records package versions. Local validation and recording used embedded-postgres, Playwright, Chrome and FFmpeg. The walkthrough has original captions, fictional data and no soundtrack.
+Original application and court graphics. No imported app template. The implementation uses [React and React DOM](https://react.dev/), [Vite](https://vite.dev/), [TypeScript](https://www.typescriptlang.org/), [Node.js](https://nodejs.org/), [Lucide](https://lucide.dev/), [node-postgres](https://node-postgres.com/), [Zod](https://zod.dev/), [iron-session](https://github.com/vvo/iron-session), [Supabase JS](https://github.com/supabase/supabase-js), [PostgreSQL](https://www.postgresql.org/) with btree_gist, [pg_cron](https://github.com/citusdata/pg_cron), [tsx](https://tsx.is/), [sirv](https://github.com/lukeed/sirv) and [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped). The lockfile records package versions. Local validation and recording used embedded-postgres, Playwright, Chrome and FFmpeg. The walkthrough has original captions, fictional data and a procedural non-AI soundtrack/SFX.
 
 ## AI tools used
 
-OpenAI Codex with ChatGPT agents assisted with research, product selection, SQL design, TypeScript implementation, UI graphics, tests, debugging, documentation and the scripted screen capture and editing. The initial local commits identify Codex as author. No model makes booking or moderation decisions. Team members must review the generated work and be able to explain it before submission. Add any further tools used by the team here.
+OpenAI Codex with ChatGPT agents assisted with initial research, product selection, SQL design, TypeScript implementation, UI graphics, tests, debugging, documentation and scripted screen capture. Google Antigravity assisted with Supabase and Vercel deployment, hourly IST slot alignment, desk slot blocking, daily booking caps, verification and video animation/audio polish. No model makes booking or moderation decisions. All team members reviewed the code and architecture before submission.

@@ -1,5 +1,7 @@
 # Rally and the evening badminton queue
 
+**Team:** Atharva Kanojia · Jaydeep Uday Gunji · Tutika Sandeep
+
 ## 1. Which workflow, and who uses it?
 
 One campus sports desk releases fixed recreational badminton slots. One captain books for a group. Another captain can wait for that same time. The desk checks who turned up and can explain an exception at the next shift.
