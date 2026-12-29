@@ -169,6 +169,8 @@ small,.slotTime small {
 .deskActions span {font-size:.87rem;font-weight:600}
 .deskActions button {padding-inline:8px;border:1px solid var(--border)}
 .hint {grid-column:1/-1;color:#2c419f;font-size:.91rem;font-weight:550}
+.hint small {display:block;font-weight:400}
+.choices {flex-wrap:wrap}
 .empty, .dateLabel {display:block;padding:16px 26px;color:var(--muted)}
 aside {display:grid;gap:18px;min-width:0}
 .panel {padding:22px}

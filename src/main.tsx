@@ -6,6 +6,7 @@ import { AdminOverride, AdminPanel } from './Admin'
 import type { Board, Slot, User, Action } from './types'
 import { actions, day, label, range, statusText, time, type Intent, type Ask, type RequestAction } from './display'
 import { finishLogin } from './session'
+import { calendarFile } from './reminder'
 import './style.css'
 
 const sharedSlot = new URLSearchParams(location.search).get('slot')
@@ -109,7 +110,11 @@ function Row({slot:s,now,user,request,share,demo}:{slot:Slot, now:number, user:U
     {s.mine && s.hidden && <div className="hint">Under desk review. New bookings are paused.</div>}
     {s.mine==='HELD' && !user?.banned && <div className="hint">{seconds?'Confirm now to keep this court.':'Hold ended. Refreshing availability…'}</div>}
     {s.mine==='CONFIRMED' && s.deadline &&
-      <div className="hint">Check in with the desk by {time(s.deadline)} IST or lose this slot.</div>}
+      <div className="hint">Check in with the desk by {time(s.deadline)} IST or lose this slot.
+        {Date.parse(s.startsAt)-now>600000 &&
+          <div><button className="text" onClick={()=>calendarFile(s)}>Save calendar reminder</button>
+            <small>Remove it manually if you cancel.</small></div>}
+      </div>}
     {s.mine==='WAITLISTED' && <div className="hint">Stay nearby. If promoted, confirm before your hold expires.</div>}
   </article>
 }
@@ -168,16 +173,19 @@ function App() {
 
   useEffect(()=>{
     void finishLogin().catch(()=>setProblem('Sign-in link failed. Request a new link.')).finally(()=>refresh(true))
-    const poll=window.setInterval(()=>refresh(),3000)
     const ticker=window.setInterval(()=>setNow(Date.now()+offset.current),500)
     const resume=()=>refresh()
     document.addEventListener('visibilitychange',resume)
     return ()=>{
-      clearInterval(poll)
       clearInterval(ticker)
       document.removeEventListener('visibilitychange',resume)
     }
   },[])
+  useEffect(()=>{
+    // Guests mostly browse. Keep short polling for logged-in players awaiting a hold.
+    const poll=window.setInterval(()=>refresh(),board?.user ? 3000 : 15000)
+    return ()=>clearInterval(poll)
+  },[board?.user?.id])
   useEffect(()=>{
     if(!notice) return
     const id=setTimeout(()=>setNotice(''),5500)
@@ -337,6 +345,7 @@ function App() {
           try { await navigator.clipboard.writeText(link); close(); setNotice('Link copied.') }
           catch { document.querySelector<HTMLInputElement>('dialog input')?.select() }
         }}><Copy size={16}/> Copy link</button>
+        <a href={'mailto:?subject=Badminton%20slot&body='+encodeURIComponent(shareText)}>Email</a>
         <a className="primary" href={'https://wa.me/?text='+encodeURIComponent(shareText)} target="_blank" rel="noreferrer">WhatsApp</a>
       </div>
     </Dialog>}

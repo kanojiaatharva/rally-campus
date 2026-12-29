@@ -6,8 +6,10 @@ const fields = `id,name,role,banned,verified,strikes,cooldown_until AS cooldown,
   greatest(0,100-20*strikes) AS score`
 
 export default endpoint('GET',async (req,res) => {
-  await limit('board:'+ip(req),240)
   const {id} = await session(req,res)
+  // Several dozen players may share the hall's Wi-Fi address.
+  await limit((id ? 'signed-board:' : 'guest-board:')+ip(req),id ? 1800 : 480)
+  if (id) await limit('board-user:'+id,120)
   return transaction(async db => {
     const user:User|null = id ? (await db.query('SELECT '+fields+' FROM users WHERE id=$1',[id])).rows[0] || null : null
     const admin = user?.role==='admin' && !user.banned && user.verified
