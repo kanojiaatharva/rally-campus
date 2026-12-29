@@ -7,7 +7,7 @@ const target = z.uuid()
 const reason = z.string().trim().min(3).max(300)
 export const intent = z.discriminatedUnion('action',[
   z.strictObject({action:z.enum(['book','wait','confirm','cancel']),slot}),
-  z.strictObject({action:z.enum(['report','unhide']),slot,reason}),
+  z.strictObject({action:z.enum(['report','hide','unhide']),slot,reason}),
   z.strictObject({action:z.enum(['checkin','release']),slot,target,reason}),
   z.strictObject({action:z.enum(['ban','unban']),target,reason})
 ])
@@ -18,14 +18,14 @@ export type Intent = z.infer<typeof intent>
 export async function guard(db:PoolClient, actor:string, input:Intent) {
   const {rows:[user]} = await db.query('SELECT role,banned,verified FROM users WHERE id=$1',[actor])
   if (!user || user.banned || !user.verified) throw new Failure(403,'Account unavailable.')
-  const desk = ['checkin','release','ban','unban','unhide'].includes(input.action)
+  const desk = ['checkin','release','ban','unban','hide','unhide'].includes(input.action)
   if ((user.role==='admin') !== desk) throw new Failure(403,'Wrong role for this action.')
   if (!('slot' in input)) return
 
   // Serialize changes on the persistent calendar row, even if there is no holder.
   const locked = await db.query('SELECT id FROM slots WHERE id=$1 FOR UPDATE',[input.slot])
   if (!locked.rowCount) throw new Failure(404,'That session does not exist.')
-  if (input.action==='unhide' || input.action==='report') return
+  if (input.action==='hide' || input.action==='unhide' || input.action==='report') return
 
   let from = 'NONE'
   if (input.action!=='book' && input.action!=='wait') {

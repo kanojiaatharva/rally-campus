@@ -1,5 +1,5 @@
 export type Status = 'WAITLISTED' | 'HELD' | 'CONFIRMED' | 'CHECKED_IN' | 'CANCELLED' | 'EXPIRED' | 'NO_SHOW' | 'COMPLETED'
-export type Action = 'book' | 'wait' | 'confirm' | 'cancel' | 'checkin' | 'release' | 'ban' | 'unban' | 'report' | 'unhide'
+export type Action = 'book' | 'wait' | 'confirm' | 'cancel' | 'checkin' | 'release' | 'ban' | 'unban' | 'report' | 'hide' | 'unhide'
 export type User = {id:string, name:string, role:'student'|'admin', banned:boolean, verified:boolean, strikes:number, cooldown:string|null, score:number}
 export type Slot = {
   id:string, court:string, startsAt:string, endsAt:string, closesAt:string, hidden:boolean,

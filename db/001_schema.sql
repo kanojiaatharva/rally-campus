@@ -295,7 +295,7 @@ declare
   ban_value boolean;
 begin
   if p_action is null or p_action not in
-    ('book','wait','confirm','cancel','checkin','release','ban','unban','report','unhide') then
+    ('book','wait','confirm','cancel','checkin','release','ban','unban','report','hide','unhide') then
     raise invalid_parameter_value using message='Unknown action.';
   end if;
   if p_action not in ('ban','unban') then
@@ -311,7 +311,7 @@ begin
   select * into actor from users where id=p_actor for no key update;
   if not found then raise no_data_found using message='Account not found.'; end if;
   if actor.banned or not actor.verified or
-     (actor.role='admin') <> (p_action in ('checkin','release','ban','unban','unhide')) then
+     (actor.role='admin') <> (p_action in ('checkin','release','ban','unban','hide','unhide')) then
     raise insufficient_privilege using message='This account cannot perform the action.';
   end if;
   if actor.role='admin' or p_action='report' then
@@ -334,6 +334,13 @@ begin
     return null;
   end if;
 
+  if p_action='hide' then
+    if s.hidden then raise exception 'Already blocked.'; end if;
+    update slots set hidden=true where id=s.id returning * into s;
+    insert into audit_log(actor_id,slot_id,action,before_state,after_state,reason)
+      values(p_actor,s.id,p_action,'VISIBLE','HIDDEN',p_reason);
+    return null;
+  end if;
   if p_action='unhide' then
     if not s.hidden then raise exception 'Already visible.'; end if;
     update reports set archived_at=clock_timestamp() where slot_id=s.id and archived_at is null;
@@ -361,6 +368,11 @@ begin
   if p_action in ('book','wait') then
     if t>=s.closes_at or s.hidden then raise exception 'Booking is closed for this slot.'; end if;
     if actor.cooldown_until>t then raise exception 'Your no-show cooldown is still active.'; end if;
+    if (select count(*) from bookings b2 join slots s2 on s2.id=b2.slot_id
+        where b2.user_id=actor.id and b2.status in ('HELD','CONFIRMED','CHECKED_IN')
+          and (s2.starts_at at time zone 'Asia/Kolkata')::date = (s.starts_at at time zone 'Asia/Kolkata')::date) >= 2 then
+      raise exception 'Daily limit reached (2 active bookings per day).';
+    end if;
     select * into b from bookings
       where slot_id=s.id and status in ('HELD','CONFIRMED','CHECKED_IN');
     if p_action='book' then
@@ -424,6 +436,7 @@ begin
       greatest(c.anchor,date_bin('1 hour',t,c.anchor)), t+interval '24 hours',
       interval '1 hour') as g(dt)
     where not exists (select 1 from slots s where s.court=c.court and s.starts_at=g.dt)
+      and extract(hour from g.dt at time zone 'Asia/Kolkata') between 6 and 22
     order by c.court,g.dt
     on conflict do nothing;
 

@@ -7,7 +7,8 @@ export function AdminOverride({slot:s, request, allowCheckin}:{slot:Slot, reques
   return <div className="deskActions">
     {player && <span>{player.name}</span>}
     {s.reports > 0 && <span>{s.reports} flagged</span>}
-    {s.hidden && <button onClick={()=>request(s,'unhide')}>Unhide</button>}
+    {s.hidden ? <button onClick={()=>request(s,'unhide')}>Unhide</button>
+      : <button onClick={()=>request(s,'hide')}>Block</button>}
     {player && s.status==='CONFIRMED' && (allowCheckin?
       <button onClick={()=>request(s,'checkin',player)}>Check in</button>:
       <small>Check-in opens 5 min before play</small>)}

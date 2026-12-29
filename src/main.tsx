@@ -19,7 +19,7 @@ const done:Record<Action,string> = {
   confirm:'Booked! Show your reservation at the sports desk.',
   cancel:'Reservation released.', report:'Report sent to the sports desk.',
   checkin:'Player checked in.', release:'Court released.', ban:'Player banned.',
-  unban:'Player access restored.', unhide:'Slot visible again.'
+  unban:'Player access restored.', hide:'Slot blocked for desk maintenance/event.', unhide:'Slot visible again.'
 }
 
 function Dialog({title,close,children}:{title:string,close:()=>void,children:ReactNode}) {

@@ -16,7 +16,7 @@ export const statusText:Record<Status|'OPEN', string> = {
 }
 export const actions:Record<Action,string> = {
   book:'Book', wait:'Join waitlist', confirm:'Confirm', cancel:'Cancel booking',
-  report:'Report', release:'Release', checkin:'Check in', ban:'Ban', unban:'Unban', unhide:'Unhide'
+  report:'Report', release:'Release', checkin:'Check in', ban:'Ban', unban:'Unban', hide:'Block slot', unhide:'Unhide'
 }
 
 export type Intent = {action:Action, slot?:string, target?:string, reason?:string}
