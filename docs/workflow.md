@@ -22,4 +22,8 @@ To test the premise, compare a week of desk tallies with matched pilot evenings.
 
 ## 3. How does Rally implement the handoff?
 
-See the [project README](../README.md) for the architecture, database safeguards, setup instructions and known limits.
+A captain opens a public session link and signs in to request a 45-second hold. A second captain can join standby. Cancellation, timeout or a missed check-in offers the same court to the first eligible waiting captain. A volunteer verifies arrivals at the desk. Every desk decision carries a reason.
+
+The React PWA calls a Node API. A PostgreSQL transaction locks the slot, checks the requested state change and writes the decision, receipt, inbox entry and audit history together. A partial unique index limits each slot to one holder. Range exclusions reject overlapping court inventory and player commitments. A scheduled job revisits missed deadlines. A confirmation alone does not count as a recovered game. The desk must check in the replacement.
+
+See the [project README](../README.md) for the diagram, setup, database safeguards, reproducible tests, credits and known limits.
