@@ -2,6 +2,8 @@
 
 One captain books the court. If the captain disappears, the first eligible player on standby gets a timed offer. The sports desk can explain every handoff.
 
+[![Rally — Campus Badminton Demo Walkthrough](docs/rally-thumbnail.jpg)](https://www.youtube.com/watch?v=mMRWvsXALjI)
+
 | Judge access | Status |
 |---|---|
 | Live app | [https://rally-campus.vercel.app](https://rally-campus.vercel.app) |
