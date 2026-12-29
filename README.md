@@ -120,7 +120,7 @@ Publish staffed slots by inserting court, start and end into `slots`. Have the d
 | `idempotency_keys` | Successful writes and receipts commit together. A key reused with different content is rejected |
 | `notifications`, `audit_log` | One inbox row per booking and kind. Actor, before, after, reason and timestamp persist for each change. Audit updates and deletes are blocked |
 | `reports`, `rate_limits` | Three distinct open reports hide a slot until reviewed. SQL counters rate-limit requests per user and IP |
-| `demo_calendar` | Only seeded demo databases auto-create rolling half-hour sessions. The expiry job locks up to 100 due slots with SKIP LOCKED. Within a slot promotion follows FIFO |
+| `demo_calendar` | Only seeded demo databases auto-create rolling hourly sessions. The expiry job locks up to 100 due slots with SKIP LOCKED. Within a slot promotion follows FIFO |
 
 - Unconfirmed offers expire at 45 seconds without penalty. A confirmed booking needs check-in by five minutes after the later of start or confirmation, capped at closing. Every second missed arrival causes a 24-hour cooldown. Trust is a simple desk indicator, max(0, 100 − 20 × strikes).
 - Missing confirmations, cancellation and desk release offer the court to the next eligible player. Check-in closes the queue. The demo allows early desk check-in for rehearsal. A non-demo calendar permits it only from five minutes before start.

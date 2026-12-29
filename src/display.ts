@@ -2,8 +2,8 @@ import type { Action, Slot, Status } from './types'
 
 // Campus time is fixed even for a judge with a laptop set to another zone.
 const format = (options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Kolkata', ...options }).format
-const clock = format({hour: '2-digit', minute:'2-digit', hour12:false})
+  new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Kolkata', ...options }).format
+const clock = format({hour: 'numeric', minute:'2-digit', hour12:true})
 const date = format({weekday:'short', day:'numeric', month:'short'})
 export const day = (iso:string|number) => date(new Date(iso))
 export const time = (iso:string) => clock(new Date(iso))

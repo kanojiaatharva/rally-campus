@@ -419,10 +419,10 @@ begin
   -- Stable grid, even after downtime. Two schedulers can race to fill it.
   -- ON CONFLICT also skips any range already allocated by the desk.
   insert into slots(court, starts_at, ends_at)
-    select c.court,g.dt,g.dt+interval '30 minutes'
+    select c.court,g.dt,g.dt+interval '1 hour'
     from demo_calendar c cross join lateral generate_series(
-      greatest(c.anchor,date_bin('30 minutes',t,c.anchor)), t+interval '24 hours',
-      interval '30 minutes') as g(dt)
+      greatest(c.anchor,date_bin('1 hour',t,c.anchor)), t+interval '24 hours',
+      interval '1 hour') as g(dt)
     where not exists (select 1 from slots s where s.court=c.court and s.starts_at=g.dt)
     order by c.court,g.dt
     on conflict do nothing;

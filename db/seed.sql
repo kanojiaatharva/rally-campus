@@ -8,10 +8,10 @@ insert into users(id,name,role,verified) values
   ('00000000-0000-4000-8000-000000000009','Meera Jain','admin',true)
 on conflict(id) do nothing;
 
--- Sessions stay aligned to the original anchor across deploys and seed retries.
+-- Sessions stay aligned to clean hourly IST boundaries across deploys and seed retries.
 insert into demo_calendar(court,anchor) values
-  ('Court 01',date_trunc('minute',now())+interval '3 minutes'),
-  ('Court 02',date_trunc('minute',now())-interval '4 minutes')
+  ('Court 01',date_trunc('hour',now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata'),
+  ('Court 02',date_trunc('hour',now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata')
 on conflict(court) do nothing;
 select tick();
 
