@@ -4,7 +4,7 @@ One captain books the court. If the captain disappears, the first eligible playe
 
 | Judge access | Status |
 |---|---|
-| Live app | **Pending production URL** |
+| Live app | [https://rally-campus.vercel.app](https://rally-campus.vercel.app) |
 | Walkthrough | **Pending hosted video URL** · 3 min 30 s captioned local demonstration |
 | Project documentation | [The workflow, why it fails and how Rally works](docs/workflow.md) |
 | Sample login | Tap **Demo login**, then choose a sample identity. No password or personal data required. |
