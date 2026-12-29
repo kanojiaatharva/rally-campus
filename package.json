@@ -1,12 +1,14 @@
 {
   "name":"rally-courts","version":"1.0.0","private":true,"type":"module",
-  "engines":{"node":">=22.12.0"},
+  "engines":{"node":"24.x"},
   "scripts":{
     "build":"tsc --noEmit && vite build",
     "start":"tsx --env-file-if-exists=.env scripts/local.ts",
     "migrate":"tsx --env-file-if-exists=.env scripts/migrate.ts",
     "seed":"npm run migrate -- seed",
     "schedule":"npm run migrate -- cron",
+    "release:demo":"npm run migrate && npm run seed && npm run schedule",
+    "verify":"tsx scripts/verify.ts",
     "test":"tsx --env-file-if-exists=.env tests/race.ts"
   },
   "dependencies":{
